@@ -2,11 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Pastelito · Pasteles de cumpleaños con mensajes secretos</title>
+<title>Pastelito App · Pasteles de cumpleaños con mensajes secretos</title>
+<link rel="canonical" href="https://eduardodevelope.github.io/pastelito/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" id="tc" content="#f4bfcc">
-<meta property="og:type" content="website"><meta property="og:title" content="Pastelito · Un pastel que guarda lo que tus personas quieren decirte"><meta property="og:description" content="Diseña tu pastel, comparte el enlace y recibe velitas y regalos con mensajes que solo podrás abrir el día de tu cumpleaños."><meta name="twitter:card" content="summary">
-<meta name="description" content="Diseña tu pastel de cumpleaños y comparte el enlace. Tus personas dejan velitas y regalos con mensajes que solo podrás leer el día de tu cumpleaños.">
+<meta property="og:type" content="website"><meta property="og:title" content="Pastelito App · Un pastel que guarda lo que tus personas quieren decirte"><meta property="og:description" content="Diseña tu pastel, comparte el enlace y recibe velitas y regalos con mensajes que solo podrás abrir el día de tu cumpleaños."><meta name="twitter:card" content="summary">
+<meta name="description" content="Pastelito app: diseña tu pastel de cumpleaños y comparte el enlace. Tus personas dejan velitas y regalos con mensajes que solo podrás leer el día de tu cumpleaños.">
+<meta property="og:site_name" content="Pastelito"><meta property="og:url" content="https://eduardodevelope.github.io/pastelito/"><meta property="og:locale" content="es_MX">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='16' width='22' height='11' rx='3' fill='%23b8456b'/%3E%3Crect x='15' y='8' width='2.4' height='8' rx='1' fill='%232d1b22'/%3E%3Cpath d='M16.2 2c2 2.6 1.6 4 0 5-1.6-1-2-2.4 0-5z' fill='%23f4a300'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -191,6 +193,7 @@ main>:nth-child(2){animation-delay:.06s}main>:nth-child(3){animation-delay:.12s}
 @media (max-width:380px){.seg button{font-size:12px}.card{padding:16px}.scenes{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pastelito","alternateName":["Pastelito App","Pastelito pastel de cumpleaños"],"url":"https://eduardodevelope.github.io/pastelito/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"es","description":"Diseña un pastel de cumpleaños virtual y comparte el enlace: tus personas dejan velitas y regalos con mensajes secretos que solo se pueden leer el día del cumpleaños."}</script>
 </head>
 <body>
 <div class="bg" id="bg"><i></i><i></i><i></i></div>
@@ -361,7 +364,7 @@ function rosetteG(id, R, k, lift, c, o = {}){
 }
 const rosetteDefs = (id, c) => `<radialGradient id="${id}rg" cx=".32" cy=".26" r=".95"><stop offset="0" stop-color="${mix(c, "#ffffff", .6)}"/><stop offset=".42" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, "#6b4330", .34)}"/></radialGradient>`;
 
-const roseDefs = (id, st, G) => { const c = st.frost, brown = "#7a5236", R = G.rxT * .95, k = G.ry / G.rxT;
+const roseDefs = (id, st, G) => { const c = st.frost, brown = "#7a5236", R = G.rxT * .95, k = G.K;
   return rosetteDefs(id, c) + `<radialGradient id="${id}shg" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="${mix(c, "#ffffff", .65)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, "#6b4330", .38)}"/></radialGradient>
 <g id="${id}sh"><ellipse cy="1.6" rx="8" ry="2.2" fill="#3a2414" opacity=".2"/><path d="M0 1.2C-9.5.2-11.5-9-6.5-14C-3.5-17 3.5-17 6.5-14C11.5-9 9.5.2 0 1.2Z" fill="url(#${id}shg)"/><path d="M0 0L-6.3-13M0 0L-3.2-15M0 0L0-15.6M0 0L3.2-15M0 0L6.3-13" stroke="${mix(c, brown, .55)}" stroke-opacity=".42" stroke-width=".75" fill="none" stroke-linecap="round"/><path d="M-5.6-12Q-2.4-15.4 1-15.2" stroke="#fff" stroke-opacity=".65" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>
 <g id="${id}Rb">${rosetteG(id, R, k, G.lift, c, {turns:3})}</g>` };
@@ -369,15 +372,15 @@ const NOISE = (() => { try { const c = document.createElement("canvas"); c.width
   for (let i = 0; i < d.data.length; i += 4) { const v = Math.random(); d.data[i] = 84; d.data[i + 1] = 50; d.data[i + 2] = 22; d.data[i + 3] = v > .6 ? Math.floor((v - .6) * 520) : 0 }
   x.putImageData(d, 0, 0); return c.toDataURL() } catch(e) { return "" } })();
 let uid = 0;
-const GEO = st => { const H = 70, ry = 19, base = 300, W = [[230],[240,170],[250,190,130]][st.tiers - 1]; const rxT = W[st.tiers - 1] / 2; return {H, ry, base, W, rxT, ytT:base - st.tiers * H, lift:.2 * rxT} };
+const GEO = st => { const H = 70, K = .19, base = 300, W = [[236],[256,164],[262,196,132]][st.tiers - 1], rxT = W[st.tiers - 1] / 2; return {H, K, ry:K * W[0] / 2, ryT:K * rxT, base, W, rxT, ytT:base - st.tiers * H, lift:.2 * rxT} };
 
 // Todo lo que gira con el pastel (decoración lateral, cobertura, velitas, regalos, tarjeta)
 function dyn(st, cs, id, th, G){
-  const {H, ry, base, W, rxT, ytT, lift} = G, ros = st.fstyle === "roseta", ce = Math.sqrt(1 - (ry / rxT) ** 2), TAU = Math.PI * 2, nrm = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
+  const {H, K, ryT, base, W, rxT, ytT, lift} = G, ros = st.fstyle === "roseta", ce = Math.sqrt(1 - K * K), TAU = Math.PI * 2, nrm = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
   let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
   const lightF = mix(st.frost, "#ffffff", .25), R = {s:[], b:[], k:[]}, f1 = v => v.toFixed(1);
   for (let i = 0; i < st.tiers; i++) {
-    const w = W[i], rx = w / 2, yb = base - i * H, yt = yb - H, xs = a => 160 + rx * Math.sin(a), ar = p => ry * Math.sqrt(Math.max(0, 1 - ((p - 160) / rx) ** 2));
+    const w = W[i], rx = w / 2, ry = K * rx, yb = base - i * H, yt = yb - H, xs = a => 160 + rx * Math.sin(a), ar = p => ry * Math.sqrt(Math.max(0, 1 - ((p - 160) / rx) ** 2));
     const nn = Math.max(6, Math.round(w / 17)), M = Math.round(nn * 1.7); let o = "";
     if (st.deco === "perlas") for (let k = 0; k < M; k++) { const a = nrm(k * TAU / M + th), c = Math.cos(a); if (c < .05) continue; const x = xs(a), y = yb + ry * c - 4, r = 4.4 * (.55 + .45 * c); o += `<circle cx="${f1(x)}" cy="${f1(y + 1.4)}" r="${f1(r)}" fill="#000" opacity=".2"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#${id}p)"/>` }
     if (st.deco === "liston") { const ya = yt + 48, x = 160 - rx; o += `<path d="M${x} ${ya}A${rx} ${ry} 0 0 0 ${x + w} ${ya}V${ya + 11}A${rx} ${ry} 0 0 1 ${x} ${ya + 11}Z" fill="${st.dcol}"/><path d="M${x} ${ya}A${rx} ${ry} 0 0 0 ${x + w} ${ya}V${ya + 11}A${rx} ${ry} 0 0 1 ${x} ${ya + 11}Z" fill="url(#${id})"/>` }
@@ -394,6 +397,7 @@ function dyn(st, cs, id, th, G){
     d += `V${yt}Z`;
     o += `<g clip-path="url(#${id}c${i})"><path d="${d}" transform="translate(0 3.5)" fill="#000" opacity=".13"/><path d="${d}" transform="translate(0 6.5)" fill="#000" opacity=".08"/></g><path d="${d}" fill="${st.frost}"/><path d="${d}" fill="url(#${id})"/><path d="${lob}" transform="translate(0 -1.5)" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>`;
     if (ros) for (const hh of [.17,.32,.46]) o += `<path d="M${160 - rx} ${yt + H * hh}A${rx} ${ry} 0 0 0 ${160 + rx} ${yt + H * hh}" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.1"/><path d="M${160 - rx} ${yt + H * hh + 1.4}A${rx} ${ry} 0 0 0 ${160 + rx} ${yt + H * hh + 1.4}" fill="none" stroke="#6b4330" stroke-opacity=".07" stroke-width="1"/>`;
+    if (ros && i > 0) for (let k = 0, MB = Math.round(w * Math.PI / 24); k < MB; k++) { const a = nrm(k * TAU / MB + th + .1), c = Math.cos(a); if (c < .02) continue; o += `<use href="#${id}sh" transform="translate(${f1(160 + (rx + 3) * Math.sin(a))} ${f1(yb + ry * c + 1.5)}) scale(${(.5 + .15 * c).toFixed(2)})"/>` }
     R.s.push(o);
     if (ros) { const MS = Math.round(w * Math.PI / 19), fr = [], bk2 = [];
       for (let k = 0; k < MS; k++) { const a = nrm(k * TAU / MS + th), c = Math.cos(a), x = 160 + rx * Math.sin(a) * .97, y = yt + ry * c * .97 + 1; (c >= 0 ? fr : bk2).push({y, s:`<use href="#${id}sh" transform="translate(${f1(x)} ${f1(y)}) scale(${(.82 + .18 * c).toFixed(2)})"/>`}) }
@@ -404,18 +408,18 @@ function dyn(st, cs, id, th, G){
   }
   // objetos sobre el plato (regalos y tarjeta): delante o detrás del pastel según el giro
   const bk = [], fr = [], gf = cs.map((c, i) => ({c, i})).filter(p => p.c.kind === "gift"), ang = k => (k % 2 ? 1 : -1) * (.75 + Math.floor(k / 2) * .32);
-  gf.forEach((p, k) => { const g = p.c, gp = giftParts(g.box, g.rib), a = nrm(ang(k) + th), c = Math.cos(a), x = 160 + 128 * Math.sin(a), y = base + 11 + 18 * c, sc = .9 + .1 * c;
+  gf.forEach((p, k) => { const g = p.c, gp = giftParts(g.box, g.rib), a = nrm(ang(k) + th), c = Math.cos(a), x = 160 + 128 * Math.sin(a), y = base + 12 + 22 * c, sc = .9 + .1 * c;
     (c >= 0 ? fr : bk).push({y, s:`<g transform="translate(${f1(x)} ${f1(y + 4)}) scale(${sc.toFixed(2)})"><g class="candle gift${g.ready && !g.read ? " ready" : ""}${g.read ? " out" : ""}" data-i="${p.i}" style="animation-delay:${(.4 + p.i * .09).toFixed(2)}s"><g class="gbody">${gp.body}</g><g class="lid">${gp.lid}</g><rect x="-18" y="-42" width="38" height="46" fill="transparent"/></g></g>`}) });
-  if (st.text) { const len = [...st.text].length, bw = Math.min(170, Math.max(80, len * 8.2 + 34)), fs = Math.min(22, (bw - 22) / (len * .36)), a = nrm(th), c = Math.cos(a), x = 160 + 100 * Math.sin(a), y = base + 10 + 14 * c, sx = Math.max(.16, Math.abs(c));
+  if (st.text) { const len = [...st.text].length, bw = Math.min(170, Math.max(80, len * 8.2 + 34)), fs = Math.min(22, (bw - 22) / (len * .36)), a = nrm(th), c = Math.cos(a), x = 160 + 100 * Math.sin(a), y = base + 10 + 17 * c, sx = Math.max(.16, Math.abs(c));
     (c > 0 ? fr : bk).push({y:y + 8, s:`<g transform="translate(${f1(x)} ${f1(y)}) scale(${sx.toFixed(2)} 1) rotate(-1.4)"><rect x="${-bw / 2 + 1.5}" y="-6" width="${bw}" height="21" rx="4" fill="#000" opacity=".18"/><rect x="${-bw / 2}" y="-10" width="${bw}" height="21" rx="4" fill="${c > 0 ? "#fffaf2" : "#eadfcf"}" stroke="#000" stroke-opacity=".12"/>${c > 0 ? `<text x="0" y="5.4" text-anchor="middle" style="font-family:var(--script);font-weight:400" font-size="${fs.toFixed(1)}" fill="#4a2c38">${esc(st.text)}</text>` : ""}</g>`}) }
   const jn = a => a.sort((p, q) => p.y - q.y).map(p => p.s).join("");
   // arriba: brillo de las llamas, decoración superior y velitas
   let up = ""; const cd = cs.map((c, i) => ({c, i})).filter(p => p.c.kind !== "gift"), lit = cd.filter(p => !p.c.read).length;
-  if (lit) up += `<ellipse cx="160" cy="${ytT}" rx="${f1(rxT * .82)}" ry="${f1(ry * .78)}" fill="url(#${id}h)" opacity="${Math.min(.9, .28 + lit * .07).toFixed(2)}"/>`;
-  if (st.top !== "ninguno") { const it = []; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .4 + th; it.push([160 + (ros ? rxT * .7 : rxT - 15) * Math.cos(a), ytT + (ry - 4) * Math.sin(a) - (ros ? lift * .42 * ce : 0)]) }
+  if (lit) up += `<ellipse cx="160" cy="${ytT}" rx="${f1(rxT * .82)}" ry="${f1(ryT * .78)}" fill="url(#${id}h)" opacity="${Math.min(.9, .28 + lit * .07).toFixed(2)}"/>`;
+  if (st.top !== "ninguno") { const it = []; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .4 + th; it.push([160 + (ros ? rxT * .7 : rxT - 15) * Math.cos(a), ytT + (ryT - 4) * Math.sin(a) - (ros ? lift * .42 * ce : 0)]) }
     it.sort((a, b) => a[1] - b[1]).forEach(p => up += `<g transform="translate(${f1(p[0])} ${f1(p[1] - 4)})">${TP(st.top, id)}</g>`) }
   const n = cd.length, ch = n > 14 ? 20 : n > 6 ? 26 : 32, cw = n > 14 ? 4 : 6;
-  cd.map((q, j) => { const r = n === 1 ? 0 : Math.sqrt((j + .5) / n), a = j * 2.4 + th; return {i:q.i, c:q.c, x:160 + rxT * .62 * r * Math.cos(a), y:ytT + ry * .5 * r * Math.sin(a) - (ros ? lift * (1 - Math.pow(1 - Math.max(0, Math.min(1, (1 - .69 * r) / .84)), 2)) * ce : 0)} }).sort((a, b) => a.y - b.y).forEach(p => {
+  cd.map((q, j) => { const r = n === 1 ? 0 : Math.sqrt((j + .5) / n), a = j * 2.4 + th; return {i:q.i, c:q.c, x:160 + rxT * .62 * r * Math.cos(a), y:ytT + ryT * .5 * r * Math.sin(a) - (ros ? lift * (1 - Math.pow(1 - Math.max(0, Math.min(1, (1 - .69 * r) / .84)), 2)) * ce : 0)} }).sort((a, b) => a.y - b.y).forEach(p => {
     const col = p.c.hex || CANDLE[(p.c.c | 0) % 5], lc = mix(col, "#ffffff", .5), dl = (-(p.i * .43 % 2.6)).toFixed(2);
     const pt = p.c.pat === "rayas" ? `<path d="M${-cw / 2} ${-ch * .85}l${cw} -3M${-cw / 2} ${-ch * .6}l${cw} -3M${-cw / 2} ${-ch * .35}l${cw} -3M${-cw / 2} ${-ch * .1}l${cw} -3" stroke="#fff" stroke-width="1.5" opacity=".7"/>` : p.c.pat === "puntos" ? [.8,.55,.3].map(f => `<circle cy="${-ch * f}" r="1" fill="#fff" opacity=".8"/>`).join("") : "";
     up += `<g transform="translate(${f1(p.x)} ${f1(p.y)})"><g class="candle${p.c.ready && !p.c.read ? " ready" : ""}${p.c.read ? " out" : ""}" data-i="${p.i}" style="animation-delay:${(.5 + p.i * .09).toFixed(2)}s"><ellipse cx="${cw * 1.4}" cy="1" rx="${cw * 2.6}" ry="1.5" fill="#000" opacity=".16"/><ellipse cy="1" rx="${cw}" ry="2" fill="#000" opacity=".22"/><rect x="${-cw / 2}" y="${-ch}" width="${cw}" height="${ch}" rx="1.5" fill="${col}"/><rect x="${-cw / 2}" y="${-ch}" width="${cw}" height="${ch}" rx="1.5" fill="url(#${id})"/>${pt}<ellipse cy="${-ch}" rx="${cw / 2}" ry="1.4" fill="${lc}"/><ellipse cy="${-ch + .2}" rx="${cw / 2 - .9}" ry=".8" fill="${mix(col, "#000000", .18)}"/><path d="M${cw / 2 - .5} ${-ch}q1 ${f1(ch * .16)} .1 ${f1(ch * .26)}" fill="none" stroke="${lc}" stroke-width="1.3" stroke-linecap="round"/><path d="M0 ${-ch}v-3" stroke="#2b2b2b" stroke-width="1.2" stroke-linecap="round"/><circle class="halo" cy="${-ch - 12}" r="15" fill="url(#${id}h)" style="animation-delay:${dl}s"/><g class="flame" style="animation-delay:${dl}s"><path d="M0 ${-ch - 22}q${cw + 2} 11 0 19q${-cw - 2} -8 0 -19z" fill="url(#${id}f)"/><path d="M0 ${-ch - 14}q2.2 5 0 9q-2.2 -4 0 -9z" fill="#fffbe8" opacity=".9"/><ellipse cy="${-ch - 5}" rx="1.5" ry="2.3" fill="#6c8dff" opacity=".45"/></g><path class="smoke" d="M0 ${-ch - 3}q-4-6 0-11t0-11" fill="none" stroke="#8d8590" stroke-width="1.4" stroke-linecap="round"/><rect x="-8" y="${-ch - 24}" width="16" height="${ch + 26}" fill="transparent"/></g></g>` });
@@ -423,7 +427,7 @@ function dyn(st, cs, id, th, G){
 }
 
 function cakeSVG(st, cs, th = 0){
-  const id = "g" + (++uid), G = GEO(st), {H, ry, base, W} = G, d = dyn(st, cs, id, th, G), vt = base - st.tiers * H - ry - 84, cream = mix(st.frost, "#ffffff", .45);
+  const id = "g" + (++uid), G = GEO(st), {H, K, ry, base, W} = G, d = dyn(st, cs, id, th, G), vt = base - st.tiers * H - G.ryT - 84, cream = mix(st.frost, "#ffffff", .45);
   let o = `<svg class="cake" data-id="${id}" preserveAspectRatio="xMidYMax meet" viewBox="0 ${vt} 320 ${base + 54 - vt}" role="img" aria-label="Pastel de cumpleaños"><defs>${CYL(id)}${FLAME(id)}${st.fstyle === "roseta" ? roseDefs(id, st, G) : ""}
 <radialGradient id="${id}t" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>
 <radialGradient id="${id}p" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${st.dcol}"/><stop offset="1" stop-color="${mix(st.dcol, "#000000", .4)}"/></radialGradient>
@@ -433,17 +437,18 @@ function cakeSVG(st, cs, th = 0){
 <radialGradient id="${id}g"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
 <radialGradient id="${id}sg"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>${NOISE ? `<pattern id="${id}np" width="96" height="96" patternUnits="userSpaceOnUse"><image href="${NOISE}" width="96" height="96"/></pattern>` : ""}</defs>`;
-  o += `<ellipse cx="160" cy="${base + 16}" rx="200" ry="48" fill="url(#${id}g)"/><ellipse cx="160" cy="${base + 26}" rx="178" ry="38" fill="url(#${id}sg)" opacity=".75"/><ellipse cx="160" cy="${base + 19}" rx="152" ry="27" fill="#c7b9c0"/><ellipse cx="160" cy="${base + 10}" rx="152" ry="27" fill="#f6f0f2"/><ellipse cx="160" cy="${base + 10}" rx="152" ry="27" fill="url(#${id}t)"/><ellipse cx="160" cy="${base + 10}" rx="130" ry="21" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="160" cy="${base + 10}" rx="128" ry="20" fill="none" stroke="#000" stroke-opacity=".07"/><path d="M38 ${base + 14}A130 24 0 0 0 96 ${base + 33}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>`;
+  o += `<ellipse cx="160" cy="${base + 16}" rx="200" ry="48" fill="url(#${id}g)"/><ellipse cx="160" cy="${base + 26}" rx="178" ry="38" fill="url(#${id}sg)" opacity=".75"/><ellipse cx="160" cy="${base + 19}" rx="156" ry="30" fill="#c7b9c0"/><ellipse cx="160" cy="${base + 10}" rx="156" ry="30" fill="#f6f0f2"/><ellipse cx="160" cy="${base + 10}" rx="156" ry="30" fill="url(#${id}t)"/><ellipse cx="160" cy="${base + 10}" rx="134" ry="23" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="160" cy="${base + 10}" rx="132" ry="22" fill="none" stroke="#000" stroke-opacity=".07"/><path d="M38 ${base + 14}A134 26 0 0 0 96 ${base + 35}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>`;
   o += `<ellipse cx="160" cy="${base + 7}" rx="${W[0] / 2 + 16}" ry="${ry + 10}" fill="url(#${id}sg)" opacity=".85"/><g id="${id}bk">${d.bk}</g>`;
   for (let i = 0; i < st.tiers; i++) {
-    const w = W[i], x = 160 - w / 2, rx = w / 2, yb = base - i * H, yt = yb - H;
+    const w = W[i], x = 160 - w / 2, rx = w / 2, ry = K * rx, yb = base - i * H, yt = yb - H;
     if (i) o += `<ellipse cx="160" cy="${yb}" rx="${rx + 14}" ry="${ry + 8}" fill="url(#${id}sg)" opacity=".6"/>`;
     const body = `M${x} ${yt}V${yb}A${rx} ${ry} 0 0 0 ${x + w} ${yb}V${yt}Z`;
     o += `<clipPath id="${id}c${i}"><path d="${body}"/></clipPath><clipPath id="${id}e${i}"><ellipse cx="160" cy="${yt}" rx="${rx}" ry="${ry}"/></clipPath><path d="${body}" fill="${st.sponge}"/>${NOISE ? `<g clip-path="url(#${id}c${i})"><rect x="${x}" y="${yt}" width="${w}" height="${H + ry}" fill="url(#${id}np)" opacity=".75"/></g>` : ""}`;
     if (st.deco === "ninguno" || st.deco === "perlas") { const yc = yt + H - 14; o += `<path d="M${x} ${yc}A${rx} ${ry} 0 0 0 ${x + w} ${yc}V${yc + 5}A${rx} ${ry} 0 0 1 ${x} ${yc + 5}Z" fill="${cream}"/><path d="M${x} ${yc + 5}A${rx} ${ry} 0 0 0 ${x + w} ${yc + 5}" fill="none" stroke="#000" stroke-opacity=".12"/>` }
     o += `<path d="${body}" fill="url(#${id})"/><path d="${body}" fill="url(#${id}a)"/><g id="${id}s${i}">${d.s[i]}</g>`;
-    o += `<ellipse cx="160" cy="${yt}" rx="${rx}" ry="${ry}" fill="${st.frost}"/><ellipse cx="160" cy="${yt}" rx="${rx}" ry="${ry}" fill="url(#${id}t)"/>${NOISE ? `<g clip-path="url(#${id}e${i})"><rect x="${x}" y="${yt - ry}" width="${w}" height="${ry * 2}" fill="url(#${id}np)" opacity=".16"/></g>` : ""}<ellipse cx="${160 - rx * .35}" cy="${yt - 3}" rx="${rx * .28}" ry="${ry * .25}" fill="#fff" opacity=".4" transform="rotate(-8 ${160 - rx * .35} ${yt - 3})"/><ellipse cx="160" cy="${yt}" rx="${rx - 9}" ry="${ry - 4.5}" fill="none" stroke="#000" stroke-opacity=".07"/><ellipse cx="160" cy="${yt + .8}" rx="${rx - 9}" ry="${ry - 4.5}" fill="none" stroke="#fff" stroke-opacity=".55"/><g id="${id}k${i}">${d.k[i]}</g>${st.fstyle === "roseta" && i === st.tiers - 1 ? `<use href="#${id}Rb" transform="translate(160 ${yt})"/>` : ""}<g id="${id}b${i}">${d.b[i]}</g>`;
+    o += `<ellipse cx="160" cy="${yt}" rx="${rx}" ry="${ry}" fill="${st.frost}"/><ellipse cx="160" cy="${yt}" rx="${rx}" ry="${ry}" fill="url(#${id}t)"/>${NOISE ? `<g clip-path="url(#${id}e${i})"><rect x="${x}" y="${yt - ry}" width="${w}" height="${ry * 2}" fill="url(#${id}np)" opacity=".16"/></g>` : ""}<ellipse cx="${160 - rx * .35}" cy="${yt - 3}" rx="${rx * .28}" ry="${ry * .25}" fill="#fff" opacity=".4" transform="rotate(-8 ${160 - rx * .35} ${yt - 3})"/><ellipse cx="160" cy="${yt}" rx="${rx - 9}" ry="${ry - 4.5}" fill="none" stroke="#000" stroke-opacity=".07"/><ellipse cx="160" cy="${yt + .8}" rx="${rx - 9}" ry="${ry - 4.5}" fill="none" stroke="#fff" stroke-opacity=".55"/><g id="${id}k${i}">${d.k[i]}</g>${st.fstyle === "roseta" && i === st.tiers - 1 ? `<use href="#${id}Rb" transform="translate(160 ${yt})"/>` : ""}`;
   }
+  for (let i = st.tiers - 1; i >= 0; i--) o += `<g id="${id}b${i}">${d.b[i]}</g>`;
   return o + `<g id="${id}up">${d.up}</g><g id="${id}fr">${d.fr}</g></svg>`;
 }
 function mount(el, st, cs, th = 0){ el.innerHTML = cakeSVG(st, cs, th); const s = el.querySelector("svg.cake"); if (s) s.__c = {st, cs, id:s.dataset.id, th}; return s }
