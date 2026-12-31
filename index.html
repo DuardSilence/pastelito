@@ -8,10 +8,11 @@
 <meta name="theme-color" id="tc" content="#f4bfcc">
 <meta property="og:type" content="website"><meta property="og:title" content="Pastelito App · Un pastel que guarda lo que tus personas quieren decirte"><meta property="og:description" content="Diseña tu pastel, comparte el enlace y recibe velitas y regalos con mensajes que solo podrás abrir el día de tu cumpleaños."><meta name="twitter:card" content="summary">
 <meta name="description" content="Pastelito app: diseña tu pastel de cumpleaños y comparte el enlace. Tus personas dejan velitas y regalos con mensajes que solo podrás leer el día de tu cumpleaños.">
-<meta property="og:site_name" content="Pastelito"><meta property="og:url" content="https://duardsilence.github.io/pastelito/"><meta property="og:locale" content="es_MX">
+<meta name="author" content="DuardSilence"><meta property="og:site_name" content="Pastelito"><meta property="og:url" content="https://duardsilence.github.io/pastelito/"><meta property="og:locale" content="es_MX">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='16' width='22' height='11' rx='3' fill='%23b8456b'/%3E%3Crect x='15' y='8' width='2.4' height='8' rx='1' fill='%232d1b22'/%3E%3Cpath d='M16.2 2c2 2.6 1.6 4 0 5-1.6-1-2-2.4 0-5z' fill='%23f4a300'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@400;500;600&family=Caveat:wght@600&family=Great+Vibes&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@400;500;600&family=Caveat:wght@600&family=Great+Vibes&display=swap"></noscript>
 <style>
 /* ===== Pastelito · hoja de estilos =====
    1 tokens · 2 base · 3 componentes · 4 pantallas · 5 pastel y animaciones · 6 responsive */
@@ -25,12 +26,12 @@
   --r1:12px;--r2:18px;--r3:26px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
   --pad:clamp(16px,4vw,32px);--hdr:60px;--ease:cubic-bezier(.22,.7,.2,1);
   --bg1:#f4bfcc;--bg2:#fadfd6;--bg3:#e6c8ea;--b1:#e8728f;--b2:#f5b27a;--b3:#c79ae0;
-  --ink:#2d1b22;--mute:#76606a;--acc:#b0405f;
+  --ink:#2d1b22;--mute:#76606a;--acc:#b0405f;--on-acc:#fff;
   --glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.3);--card:rgba(255,255,255,.9);--line:rgba(255,255,255,.8);--edge:rgba(45,27,34,.12);--field:rgba(255,255,255,.7);
   --shadow:0 28px 50px -26px rgba(90,40,60,.4);--rim1:rgba(255,255,255,.95);--rim2:rgba(255,255,255,.12);--spot:rgba(255,255,255,.7)}
 @media (prefers-color-scheme:dark){:root{
   --bg1:#161034;--bg2:#2a1650;--bg3:#0b1d3f;--b1:#7a4ad0;--b2:#c04fa0;--b3:#2f6fd0;
-  --ink:#f6e9ee;--mute:#bba3b0;--acc:#f0b6cd;
+  --ink:#f6e9ee;--mute:#bba3b0;--acc:#f0b6cd;--on-acc:#2a1020;
   --glass:rgba(255,255,255,.1);--glass2:rgba(255,255,255,.05);--card:rgba(255,255,255,.16);--line:rgba(255,255,255,.18);--edge:rgba(255,255,255,.14);--field:rgba(0,0,0,.28);
   --shadow:0 28px 50px -26px rgba(0,0,0,.6);--rim1:rgba(255,255,255,.36);--rim2:rgba(255,255,255,.04);--spot:rgba(255,255,255,.14)}}
 
@@ -76,7 +77,7 @@ label{display:block;font:600 13px var(--sans);color:var(--mute);margin:18px 0 7p
 input,textarea{width:100%;padding:12px 14px;border-radius:var(--r1);border:1px solid var(--edge);background:var(--field);color:var(--ink);font:inherit;outline:0;box-shadow:inset 0 1px 2px rgba(60,20,40,.08);transition:border-color .25s,box-shadow .25s}
 input:focus,textarea:focus{border-color:var(--acc);box-shadow:inset 0 1px 2px rgba(60,20,40,.08),0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
 ::placeholder{color:var(--mute);opacity:.7}
-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:14px;cursor:pointer;font:600 15px var(--sans);color:#fff;
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:14px;cursor:pointer;font:600 15px var(--sans);color:var(--on-acc);
   background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 86%,#fff),var(--acc));
   box-shadow:0 1px 0 rgba(255,255,255,.34) inset,0 -1px 0 rgba(0,0,0,.14) inset,0 1px 2px rgba(60,20,40,.22),0 10px 20px -14px var(--acc);
   transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
@@ -93,7 +94,7 @@ button.ghost:hover{box-shadow:0 1px 0 var(--rim1) inset,0 8px 18px -12px rgba(60
 .cpick::-webkit-color-swatch-wrapper{padding:0}.cpick::-webkit-color-swatch{border:0;border-radius:50%}.cpick::-moz-color-swatch{border:0;border-radius:50%}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:0 15px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);box-shadow:none}
-.chip:hover{box-shadow:none;background:var(--glass)}.chip.on{color:#fff;background:var(--acc);border-color:transparent;box-shadow:0 6px 12px -8px var(--acc)}
+.chip:hover{box-shadow:none;background:var(--glass)}.chip.on{color:var(--on-acc);background:var(--acc);border-color:transparent;box-shadow:0 6px 12px -8px var(--acc)}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--glass2);border:1px solid var(--edge)}
 .seg button{min-height:42px;padding:0 4px;font-size:13px;color:var(--mute);background:transparent;box-shadow:none;border-radius:12px}
 .seg button.on{color:var(--ink);background:var(--card);box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
@@ -193,7 +194,7 @@ main>:nth-child(2){animation-delay:.06s}main>:nth-child(3){animation-delay:.12s}
 @media (max-width:380px){.seg button{font-size:12px}.card{padding:16px}.scenes{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pastelito","alternateName":["Pastelito App","Pastelito pastel de cumpleaños"],"url":"https://eduardodevelope.github.io/pastelito/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"es","description":"Diseña un pastel de cumpleaños virtual y comparte el enlace: tus personas dejan velitas y regalos con mensajes secretos que solo se pueden leer el día del cumpleaños."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pastelito","alternateName":["Pastelito App","Pastelito pastel de cumpleaños"],"url":"https://duardsilence.github.io/pastelito/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"es","author":{"@type":"Person","name":"DuardSilence","url":"https://github.com/DuardSilence"},"creator":{"@type":"Person","name":"DuardSilence","url":"https://github.com/DuardSilence"},"description":"Diseña un pastel de cumpleaños virtual y comparte el enlace: tus personas dejan velitas y regalos con mensajes secretos que solo se pueden leer el día del cumpleaños."}</script>
 </head>
 <body>
 <div class="bg" id="bg"><i></i><i></i><i></i></div>
@@ -299,8 +300,8 @@ const SC = {
   lavanda:["#cdbdf0","#e6d9f7","#b8cdf3","Lavanda",0,"#6a4fb0","#9b7fe0","#e0a3e0","#7fa8ee"],
   cielo:["#b3d5f2","#dcecf9","#c3e4e8","Cielo",0,"#2f6fa8","#5ea3e0","#9ad4e6","#a7c3f0"],
   noche:["#161034","#2a1650","#0b1d3f","Noche",1,"#f0b6cd","#7a4ad0","#c04fa0","#2f6fd0"]};
-const LV = {"--ink":"#2d1b22","--mute":"#76606a","--glass":"rgba(255,255,255,.55)","--glass2":"rgba(255,255,255,.3)","--card":"rgba(255,255,255,.9)","--line":"rgba(255,255,255,.8)","--edge":"rgba(45,27,34,.12)","--field":"rgba(255,255,255,.7)","--shadow":"0 28px 50px -26px rgba(90,40,60,.4)","--rim1":"rgba(255,255,255,.95)","--rim2":"rgba(255,255,255,.12)","--spot":"rgba(255,255,255,.7)"};
-const DV = {"--ink":"#f6e9ee","--mute":"#bba3b0","--glass":"rgba(255,255,255,.1)","--glass2":"rgba(255,255,255,.05)","--card":"rgba(255,255,255,.16)","--line":"rgba(255,255,255,.18)","--edge":"rgba(255,255,255,.14)","--field":"rgba(0,0,0,.28)","--shadow":"0 28px 50px -26px rgba(0,0,0,.6)","--rim1":"rgba(255,255,255,.36)","--rim2":"rgba(255,255,255,.04)","--spot":"rgba(255,255,255,.14)"};
+const LV = {"--on-acc":"#fff","--ink":"#2d1b22","--mute":"#76606a","--glass":"rgba(255,255,255,.55)","--glass2":"rgba(255,255,255,.3)","--card":"rgba(255,255,255,.9)","--line":"rgba(255,255,255,.8)","--edge":"rgba(45,27,34,.12)","--field":"rgba(255,255,255,.7)","--shadow":"0 28px 50px -26px rgba(90,40,60,.4)","--rim1":"rgba(255,255,255,.95)","--rim2":"rgba(255,255,255,.12)","--spot":"rgba(255,255,255,.7)"};
+const DV = {"--on-acc":"#2a1020","--ink":"#f6e9ee","--mute":"#bba3b0","--glass":"rgba(255,255,255,.1)","--glass2":"rgba(255,255,255,.05)","--card":"rgba(255,255,255,.16)","--line":"rgba(255,255,255,.18)","--edge":"rgba(255,255,255,.14)","--field":"rgba(0,0,0,.28)","--shadow":"0 28px 50px -26px rgba(0,0,0,.6)","--rim1":"rgba(255,255,255,.36)","--rim2":"rgba(255,255,255,.04)","--spot":"rgba(255,255,255,.14)"};
 function applyScene(k){
   const b = document.body.style, tc = document.getElementById("tc");
   [...Object.keys(LV), "--bg1","--bg2","--bg3","--b1","--b2","--b3","--acc"].forEach(x => b.removeProperty(x));
@@ -531,7 +532,7 @@ function landing(){
     sec("Cómo funciona", "Tres pasos, sin cuentas ni contraseñas para tus invitados.", h("div", {class:"steps"}, steps.map(x => card([h("span", {class:"n"}, [x[0]]), h("div", {}, [h("h3", {}, [x[1]]), h("p", {}, [x[2]])])], "step rv")))),
     sec("Inspírate", "Algunos diseños para empezar. Puedes cambiar todo después.", h("div", {class:"gal"}, gal)),
     sec("Preguntas frecuentes", "", h("div", {class:"faqs"}, FAQ.map(q => h("details", {class:"card faq rv"}, [h("summary", {}, [q[0]]), h("p", {}, [q[1]])])))),
-    h("footer", {class:"foot"}, [h("a", {class:"brand", href:"#", style:"font-size:30px"}, ["Pastelito"]), h("nav", {}, [h("a", {href:"#crear"}, ["Crear mi pastel"]), h("button", {class:"lnk", onclick:goCode}, ["Ya tengo un código"])]), h("p", {}, ["Hecho con cariño para celebrar a quienes queremos."])]));
+    h("footer", {class:"foot"}, [h("a", {class:"brand", href:"#", style:"font-size:30px"}, ["Pastelito"]), h("nav", {}, [h("a", {href:"#crear"}, ["Crear mi pastel"]), h("button", {class:"lnk", onclick:goCode}, ["Ya tengo un código"])]), h("p", {}, ["Hecho con cariño por ", h("a", {href:"https://github.com/DuardSilence", rel:"author noopener", target:"_blank", style:"color:inherit"}, ["DuardSilence"]), " para celebrar a quienes queremos."])]));
   if (S.openCode) { S.openCode = false; box.classList.remove("hide"); setTimeout(() => { box.scrollIntoView({behavior:"smooth", block:"center"}); inp.focus({preventScroll:true}) }, 350) }
   reveal();
 }
