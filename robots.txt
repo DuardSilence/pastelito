@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://duardsilence.github.io/pastelito/sitemap.xml
